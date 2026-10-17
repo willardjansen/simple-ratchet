@@ -18,8 +18,10 @@ jobs:
         include:
           - name: Windows
             os: windows-latest
-          - name: macOS
-            os: macos-latest
+          # macOS is held back until it has been tried on a Mac. The build itself passes
+          # (verified on the first CI run); re-add these two lines to ship it:
+          # - name: macOS
+          #   os: macos-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -58,9 +60,11 @@ jobs:
             # ditto preserves the bundle's symlinks and its ad-hoc signature; zip drops
             # both, and the result fails to load with no useful error.
             ditto "$vst3" "stage/$(basename "$vst3")"
+            cp INSTALL.md stage/
             ditto -c -k --sequesterRsrc "stage" "dist/Simple Ratchet-macOS.zip"
           else
             cp -r "$vst3" stage/
+            cp INSTALL.md stage/
             powershell -Command "Compress-Archive -Path 'stage/*' -DestinationPath 'dist/Simple Ratchet-Windows.zip'"
           fi
 
