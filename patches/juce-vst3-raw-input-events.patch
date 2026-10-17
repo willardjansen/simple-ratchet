@@ -1,0 +1,44 @@
+diff --git a/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp b/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp
+index f758dc3..3782ea9 100644
+--- a/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp
++++ b/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp
+@@ -3592,7 +3592,12 @@ public:
+ 
+        #if JucePlugin_WantsMidiInput
+         if (isMidiInputBusEnabled && data.inputEvents != nullptr)
++        {
+             MidiEventList::toMidiBuffer (midiBuffer, *data.inputEvents);
++
++            if (auto* extensions = pluginInstance->getVST3ClientExtensions())
++                extensions->processInputEvents (*data.inputEvents);
++        }
+        #endif
+ 
+         if (detail::PluginUtilities::getHostType().isWavelab())
+diff --git a/modules/juce_audio_processors_headless/utilities/juce_VST3ClientExtensions.h b/modules/juce_audio_processors_headless/utilities/juce_VST3ClientExtensions.h
+index 3459e1f..1b6351e 100644
+--- a/modules/juce_audio_processors_headless/utilities/juce_VST3ClientExtensions.h
++++ b/modules/juce_audio_processors_headless/utilities/juce_VST3ClientExtensions.h
+@@ -39,6 +39,7 @@ namespace Steinberg
+ {
+     class FUnknown;
+     using TUID = char[16];
++    namespace Vst { class IEventList; }
+ } // namespace Steinberg
+ 
+ /** @endcond */
+@@ -88,6 +89,14 @@ struct VST3ClientExtensions
+     */
+     virtual void setIComponentHandler (Steinberg::FUnknown*) {}
+ 
++    /** Called from the VST3 wrapper's process() with the host's raw input event list,
++        after JUCE has converted it to MIDI and before processBlock(), on the audio thread.
++
++        JUCE's MIDI conversion drops note expression events and the note-on length and
++        note ID fields. A plugin that needs those can read them here.
++    */
++    virtual void processInputEvents (Steinberg::Vst::IEventList&) {}
++
+     /** This may be called shortly after the AudioProcessor is constructed
+         with the current IHostApplication.
+ 
