@@ -18,10 +18,8 @@ jobs:
         include:
           - name: Windows
             os: windows-latest
-          # macOS is held back until it has been tried on a Mac. The build itself passes
-          # (verified on the first CI run); re-add these two lines to ship it:
-          # - name: macOS
-          #   os: macos-latest
+          - name: macOS
+            os: macos-latest
 
     steps:
       - uses: actions/checkout@v4
