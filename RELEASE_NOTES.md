@@ -1,3 +1,11 @@
+## Simple Ratchet 0.1.1
+
+The first macOS build. The plugin itself is unchanged from 0.1.0, so on Windows there is no
+need to update.
+
+- **macOS download**, VST3, universal (Apple Silicon and Intel), for macOS 11 or later.
+  It is not notarised, so you need to clear the quarantine flag once: see `INSTALL.md`.
+
 ## Simple Ratchet 0.1.0
 
 The first release: a VST3 that splits each MIDI note into a run of repeats, in the spirit
