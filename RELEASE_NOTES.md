@@ -10,5 +10,6 @@ of Bitwig's Repeats operator, with a record-stop brake for build-ups into a drop
 - **Per-note control in Cubase.** Ratchet Repeats, Curve, Gate and Brake appear as Note
   Expression types in the Key Editor, and the repeats fill each note's own length.
 
-**Windows only** for now. **Tested in Cubase.** Ableton Live should work with the knobs
+**Windows and macOS** (universal). The macOS build has not been
+tested in a DAW yet. **Tested in Cubase on Windows.** Ableton Live should work with the knobs
 (no per-note control there) but is untested. See `INSTALL.md` in the download for setup.

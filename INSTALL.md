@@ -5,7 +5,9 @@ brake. In Cubase you can set all of it per note.
 
 ---
 
-## Install (Windows)
+## Install
+
+### Windows
 
 Unzip and put `Simple Ratchet.vst3` in:
 
@@ -13,7 +15,27 @@ Unzip and put `Simple Ratchet.vst3` in:
 C:\Program Files\Common Files\VST3\
 ```
 
-Then rescan plugins in your DAW. A macOS build is not available yet.
+Then rescan plugins in your DAW.
+
+### macOS
+
+The build is universal (Apple Silicon and Intel) and needs macOS 11 or later. It has not
+been tested in a DAW on macOS yet. Unzip and put `Simple Ratchet.vst3` in:
+
+```
+/Library/Audio/Plug-Ins/VST3/
+```
+
+To install for your user only, use the same folders under `~/Library/Audio/Plug-Ins/`.
+
+The build is not signed with a Developer ID or notarised, so macOS blocks a downloaded
+copy and your DAW may report it as broken. Clear the quarantine flag once, in Terminal:
+
+```
+xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/Simple Ratchet.vst3"
+```
+
+Then rescan plugins in your DAW.
 
 ---
 
