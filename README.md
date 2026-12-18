@@ -5,7 +5,8 @@ operator. You set how many repeats, how they bunch up (the curve) and how long e
 sounds (the gate). In **Cubase** you can set all three **per note** in the Key Editor's
 Note Expression lanes.
 
-JUCE 9, AGPLv3. Status: built and passing its headless tests. **Not yet tried in a DAW.**
+JUCE 9, AGPLv3. Status: built and passing its headless tests. Tested in Cubase
+on macOS, and in Cubase, Bitwig and Ableton Live on Windows.
 
 ## Controls
 
@@ -66,7 +67,7 @@ the key early cuts the run short. Holding it past the span adds nothing more.
 
 - **Ableton Live 12:** put Simple Ratchet on a MIDI track, put the synth on a second
   track, and set the synth track's *MIDI From* to Simple Ratchet's track and output.
-  Per-note control is not available in Live. Untested.
+  Per-note control is not available in Live.
 - **Bitwig:** use its built-in Repeats operator instead.
 
 ## Architecture
