@@ -58,6 +58,15 @@ jobs:
             # ditto preserves the bundle's symlinks and its ad-hoc signature; zip drops
             # both, and the result fails to load with no useful error.
             ditto "$vst3" "stage/$(basename "$vst3")"
+
+            # The build adds moduleinfo.json to the VST3 after signing it, and never signs
+            # the CLAP bundle. Sign both again (ad hoc) so their signatures are valid.
+            for bundle in stage/*.vst3 stage/*.clap; do
+              [ -e "$bundle" ] || continue
+              codesign --force --sign - "$bundle"
+              codesign --verify --strict --verbose=2 "$bundle"
+            done
+
             cp INSTALL.md stage/
             ditto -c -k --sequesterRsrc "stage" "dist/Simple Ratchet-macOS.zip"
           else
